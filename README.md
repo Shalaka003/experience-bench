@@ -2,7 +2,7 @@
 
 Experience Bench tests whether an AI assistant can remember instructions and track what changes across a video.
 
-**Start with one failure.** At **2:45**, the blue jersey goes into the right compartment. The assistant reported it in the left lid. See the [pilot video](tasks/trip_packing_video.mp4), [model response](tasks/q2/model-response.txt), and [grade](tasks/q2/grading.json).
+At **2:45**, the blue jersey goes into the right compartment. The assistant reported it in the left lid. See the [pilot video](tasks/trip_packing_video.mp4), [model response](tasks/q2/model-response.txt), and [grade](tasks/q2/grading.json).
 
 [Pilot results](#pilot-evaluation)
 
