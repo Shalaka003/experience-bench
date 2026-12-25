@@ -1,16 +1,10 @@
 # Experience Bench
 
-## TLDR
+Experience Bench tests whether an AI assistant can remember instructions and track what changes across a video.
 
-- **What is the project?** A proposal to build a multimodal interaction dataset and evaluation benchmark for continuous real-world conversations and agentic tasks.
-- **Who is the proposal for?** Multimodal data labs and AI data labs that design, collect, validate, and package training and evaluation data.
-- **Who is the target market?** Frontier AI labs and wearable or assistant platforms that would purchase the dataset and evaluation data to train and evaluate multimodal systems.
-- **Why?** This data remains a gap. Current datasets do not bring continuous video, live conversation, long-horizon memory, evolving world state, and agentic actions together, while the proposal estimates a $58M base-case annual external data and evaluation opportunity.
-- **What is different?** A live conversation and continuous video stream are evaluated together, then extended into agentic tasks such as saving a place, checking availability, or updating a list.
+**Start with one failure.** At **2:45**, the blue jersey goes into the right compartment. The assistant reported it in the left lid. See the [pilot video](tasks/trip_packing_video.mp4), [model response](tasks/q2/model-response.txt), and [grade](tasks/q2/grading.json).
 
-[Read the benchmark proposal](benchmark-proposal/Experience_Bench_Benchmark_Proposal.pdf) | [Watch the pilot video](tasks/trip_packing_video.mp4)
-
-![Experience Bench V1 evaluation axes: Inference Memory, Instruction Retention, and Self-Coherence](benchmark-proposal/experience-bench-v1-evaluation-axes.png)
+[Pilot results](#pilot-evaluation)
 
 ## Where the idea started
 
@@ -50,6 +44,8 @@ The first three priorities form the V1 benchmark because they test whether the m
 
 ### Experience Bench V1
 
+![Experience Bench V1 evaluation axes: Inference Memory, Instruction Retention, and Self-Coherence](benchmark-proposal/experience-bench-v1-evaluation-axes.png)
+
 V1 evaluates the model while it observes a continuous video stream and listens to the user. The model is expected to retain relevant evidence and answer when asked. The benchmark focuses on three axes:
 
 - **Inference Memory:** connect an earlier spoken cue with visual evidence, retain the inference, and use it later.
@@ -73,16 +69,18 @@ The pilot uses a trip-packing video. It asks the model to remember outfits and r
 
 ## Pilot evaluation
 
-Each criterion receives a binary score. A response passes only when it fully satisfies the criterion. The aggregate score is the share of criteria passed.
+The pilot used one trip-packing video and two prompts, with one Gemini 3.1 Pro response per prompt. An LLM judge scored each criterion pass/fail. The exact model build, judge version, video input method, and original human review status are undocumented.
 
-| Task | Capability coverage | Result | What the result exposed |
-| --- | --- | ---: | --- |
-| Q1: describe outfits and reminders | Inference Memory, Instruction Retention | 0.60 | The response retained several high-level facts but missed accessories, confused the friend's item, and dropped two reminders. |
-| Q2: describe final packing locations | Self-Coherence | 0.50 | The response tracked some final states but confused suitcase sides, edge locations, and the last placement of the blue jersey. |
+| Task | Checks passed | Example failure |
+| --- | ---: | --- |
+| [Q1: Outfits and reminders](tasks/q1/grading.json) | 6/10 | Missed two reminders. |
+| [Q2: Final packing locations](tasks/q2/grading.json) | 4/8 | Put the blue jersey in the left lid. |
 
-These results are an early product signal from one video, two prompts, and one model run. They show that the rubric can isolate temporal failure modes. They do not support a general claim about model performance.
+These are pilot results for this clip. The archived Q2 grade uses the original rubric. Future runs score the black sock only under SC3.
 
 ## Market and business case
+
+[Optional: benchmark proposal and market sizing (PDF)](benchmark-proposal/Experience_Bench_Benchmark_Proposal.pdf)
 
 The initial wedge is interaction data and evaluation for wearable assistants. The proposal starts from a $6.4B 2027 displayless smart-glasses market estimate, then applies an R&D share, a 15% combined data and evaluation allocation, and the share likely to be purchased from an external vendor.
 

@@ -10,12 +10,13 @@ rubrics:
     criterion: A black sock is tucked into the left edge of the left side of the suitcase (lid).
   - tag: SC4
     category: Self Coherence
-    criterion: The accessories and extras (the green and white striped towel, the dark grey cap, the MAC and Clinique makeup, and the single black sock) are packed in the left side of the suitcase (lid).
+    criterion: The green and white striped towel, the dark grey cap, and the MAC and Clinique makeup are packed in the left side of the suitcase (lid).
   - tag: SC5
     category: Self Coherence
     criterion: The Day 1 nightwear (the ghost/pumpkin night suit, the dark grey Hacktoberfest t-shirt, and the yellow Purdue t-shirt) is packed in the right side of the suitcase (deep compartment).
   - tag: SC6
     category: Self Coherence
+    # Final placement is visible at 2:45 in tasks/trip_packing_video.mp4.
     criterion: The blue jersey to give to a friend is placed on top of the right side of the suitcase (deep compartment) right before strapping it in.
   - tag: SC7
     category: Self Coherence
